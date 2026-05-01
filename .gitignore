@@ -1,0 +1,60 @@
+# ============ MAVEN ============
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+
+# ============ SERENITY REPORTS ============
+target/site/serenity/
+
+# ============ IDEs ============
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Eclipse
+.classpath
+.project
+.settings/
+bin/
+
+# Visual Studio Code
+.vscode/
+
+# NetBeans
+nbproject/private/
+nbbuild/
+nbdist/
+.nb-gradle/
+
+# ============ LOGS ============
+*.log
+logs/
+
+# ============ OS SPECIFIC ============
+.DS_Store
+Thumbs.db
+Desktop.ini
+*~
+
+# ============ TEST REPORTS ============
+test-output/
+cucumber-reports/
+allure-results/
+allure-report/
+
+# ============ TEMPORARY FILES ============
+*.tmp
+*.bak
+*.swp
+*.class
+
+# ============ CREDENTIALS ============
+**/credentials.properties
+**/secrets.properties
