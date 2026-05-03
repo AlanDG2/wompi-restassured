@@ -126,8 +126,8 @@ wompi-automation-screenplay/
 ### 1. Clonar el repositorio
 
 ```bash
-git clone <repository-url>
-cd wompi-automation-screenplay
+git clone https://github.com/AlanDG2/wompi-restassured.git
+cd wompi-restassured
 ```
 
 ### 2. Instalar dependencias
