@@ -5,9 +5,6 @@ import com.wompi.models.TransactionRequest;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.rest.interactions.Post;
-import net.thucydides.core.annotations.Step;
-
-import static net.serenitybdd.screenplay.Tasks.instrumented;
 
 /**
  * Task: Crear una transacción SIN token de aceptación (caso de error)
@@ -25,7 +22,6 @@ public class CreateTransactionWithoutToken implements Task {
     }
 
     @Override
-    @Step("{0} intenta crear una transacción sin token de aceptación")
     public <T extends Actor> void performAs(T actor) {
         // Crear transacción sin acceptance_token
         TransactionRequest transaction = TransactionRequest.builder()
@@ -47,10 +43,10 @@ public class CreateTransactionWithoutToken implements Task {
     }
 
     public static CreateTransactionWithoutToken withAmount(Integer amountInPesos) {
-        return instrumented(CreateTransactionWithoutToken.class, amountInPesos, "test@test.com", "3001234567");
+        return new CreateTransactionWithoutToken(amountInPesos, "test@test.com", "3001234567");
     }
 
     public static CreateTransactionWithoutToken withDetails(Integer amountInPesos, String email, String phone) {
-        return instrumented(CreateTransactionWithoutToken.class, amountInPesos, email, phone);
+        return new CreateTransactionWithoutToken(amountInPesos, email, phone);
     }
 }

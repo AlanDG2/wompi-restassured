@@ -58,3 +58,14 @@ allure-report/
 # ============ CREDENTIALS ============
 **/credentials.properties
 **/secrets.properties
+
+# ============ CLAUDE/MCP ============
+.claude/
+*.claude.json
+mcp.json
+.mcp/
+claude_desktop_config.json
+
+# ============ MAVEN DOWNLOAD ============
+apache-maven-3.9.6/
+maven.zip

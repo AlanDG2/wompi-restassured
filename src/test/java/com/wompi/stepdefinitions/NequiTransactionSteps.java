@@ -4,8 +4,11 @@ import com.wompi.questions.TheResponse;
 import com.wompi.tasks.CreateNequiTransaction;
 import com.wompi.tasks.CreateTransactionWithoutToken;
 import com.wompi.tasks.GetAcceptanceToken;
+import io.cucumber.java.Before;
 import io.cucumber.java.es.*;
 import net.serenitybdd.screenplay.Actor;
+import net.serenitybdd.screenplay.actors.OnStage;
+import net.serenitybdd.screenplay.actors.OnlineCast;
 import net.serenitybdd.screenplay.rest.abilities.CallAnApi;
 import com.wompi.config.WompiConfig;
 
@@ -26,10 +29,15 @@ public class NequiTransactionSteps {
     private String phoneNumber;
     private String reference;
 
+    @Before
+    public void setUp() {
+        OnStage.setTheStage(new OnlineCast());
+    }
+
     @Dado("que el sistema está configurado con las credenciales de prueba de Wompi")
     public void queElSistemaEstaConfigurado() {
         // Inicializar el Actor con la habilidad de llamar a la API
-        comercio = Actor.named("Comercio Afiliado");
+        comercio = OnStage.theActorCalled("Comercio Afiliado");
         comercio.whoCan(CallAnApi.at(WompiConfig.getBaseUrl()));
     }
 
@@ -228,6 +236,14 @@ public class NequiTransactionSteps {
                                 containsStringIgnoringCase("monto"),
                                 containsStringIgnoringCase("invalid")
                         ))
+        );
+    }
+
+    @Y("la respuesta debe contener información del error")
+    public void laRespuestaDebeContenerInformacionDelError() {
+        comercio.should(
+                seeThatResponse("La respuesta debe contener un body con información del error",
+                        response -> response.body(notNullValue()))
         );
     }
 

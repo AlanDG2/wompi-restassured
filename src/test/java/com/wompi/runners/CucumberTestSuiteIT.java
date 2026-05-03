@@ -21,7 +21,7 @@ import org.junit.runner.RunWith;
         tags = "not @ignore",
         snippets = CucumberOptions.SnippetType.CAMELCASE
 )
-public class CucumberTestSuite {
+public class CucumberTestSuiteIT {
     // Esta clase sirve como punto de entrada para JUnit
     // No requiere implementación adicional
 }

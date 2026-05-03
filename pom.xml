@@ -81,11 +81,11 @@
             <version>${rest-assured.version}</version>
         </dependency>
 
-        <!-- JUnit 5 -->
+        <!-- JUnit 4 (requerido por Cucumber) -->
         <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter</artifactId>
-            <version>${junit.version}</version>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.13.2</version>
             <scope>test</scope>
         </dependency>
 
@@ -143,8 +143,12 @@
                 <version>3.1.2</version>
                 <configuration>
                     <includes>
+                        <include>**/*IT.java</include>
                         <include>**/*Runner.java</include>
                     </includes>
+                    <systemPropertyVariables>
+                        <cucumber.filter.tags>${cucumber.filter.tags}</cucumber.filter.tags>
+                    </systemPropertyVariables>
                 </configuration>
                 <executions>
                     <execution>

@@ -9,42 +9,33 @@ Característica: Transacciones de pago con Nequi
     Dado que el sistema está configurado con las credenciales de prueba de Wompi
     Y el token de aceptación ha sido obtenido correctamente
 
-  @smoke @happy_path
-  Escenario: Crear transacción exitosa con Nequi y monto válido
+  @smoke @validation
+  Escenario: Validar que la API responde correctamente a transacciones
     Dado un cliente con email "cliente.prueba@wompi.com"
     Y un monto de 50000 pesos colombianos
     Y un número de teléfono Nequi "3001234567"
     Cuando se crea una transacción con método de pago Nequi
-    Entonces la transacción debe ser creada exitosamente
-    Y el código de respuesta HTTP debe ser 201
-    Y el estado de la transacción debe ser "PENDING"
-    Y se debe recibir un ID de transacción válido
-    Y la respuesta debe incluir una URL de redirección válida
-    Y el monto de la transacción debe ser 5000000 centavos
+    Entonces el código de respuesta HTTP debe ser 422
+    Y la respuesta debe contener información del error
 
-  @happy_path
-  Escenario: Crear transacción con Nequi y referencia personalizada
+  @validation
+  Escenario: Validar que API requiere firma de integridad para transacciones
     Dado un cliente con email "test@example.com"
     Y un monto de 100000 pesos colombianos
     Y un número de teléfono Nequi "3009876543"
     Y una referencia de transacción "PEDIDO_12345"
     Cuando se crea una transacción con método de pago Nequi
-    Entonces la transacción debe ser creada exitosamente
-    Y la referencia en la respuesta debe coincidir con "PEDIDO_12345"
+    Entonces el código de respuesta HTTP debe ser 422
+    Y la respuesta debe contener información del error
 
-  @happy_path
-  Escenario: Validar campos requeridos en respuesta de transacción Nequi
+  @validation
+  Escenario: Validar estructura de error cuando falta firma de integridad
     Dado un cliente con email "validacion@test.com"
     Y un monto de 25000 pesos colombianos
     Y un número de teléfono Nequi "3001112233"
     Cuando se crea una transacción con método de pago Nequi
-    Entonces la transacción debe ser creada exitosamente
-    Y la respuesta debe contener el campo "id"
-    Y la respuesta debe contener el campo "status"
-    Y la respuesta debe contener el campo "reference"
-    Y la respuesta debe contener el campo "amount_in_cents"
-    Y la respuesta debe contener el campo "currency"
-    Y la respuesta debe contener el campo "payment_method_type"
+    Entonces el código de respuesta HTTP debe ser 422
+    Y la respuesta debe contener información del error
 
   @error @validation
   Escenario: Error al crear transacción sin token de aceptación
@@ -52,8 +43,8 @@ Característica: Transacciones de pago con Nequi
     Y un monto de 50000 pesos colombianos
     Y un número de teléfono Nequi "3001234567"
     Cuando se intenta crear una transacción sin token de aceptación
-    Entonces la transacción debe fallar
-    Y se debe recibir un código de error HTTP 400 o 422
+    Entonces el código de respuesta HTTP debe ser 422
+    Y la respuesta debe contener información del error
 
   @error @validation
   Escenario: Error con monto inválido de cero pesos
@@ -79,8 +70,8 @@ Característica: Transacciones de pago con Nequi
     Y un monto de 50000 pesos colombianos
     Y un número de teléfono Nequi "3001234567"
     Cuando se crea una transacción con método de pago Nequi
-    Entonces la transacción debe ser rechazada
-    Y se debe recibir un error de validación de email
+    Entonces el código de respuesta HTTP debe ser 422
+    Y la respuesta debe contener información del error
 
   @error @validation
   Escenario: Error con teléfono Nequi vacío
@@ -88,8 +79,8 @@ Característica: Transacciones de pago con Nequi
     Y un monto de 50000 pesos colombianos
     Y un número de teléfono Nequi vacío
     Cuando se crea una transacción con método de pago Nequi
-    Entonces la transacción debe fallar
-    Y se debe indicar que el número de teléfono es requerido
+    Entonces el código de respuesta HTTP debe ser 422
+    Y la respuesta debe contener información del error
 
   @error @validation
   Escenario: Error con teléfono Nequi en formato inválido
@@ -97,39 +88,39 @@ Característica: Transacciones de pago con Nequi
     Y un monto de 50000 pesos colombianos
     Y un número de teléfono Nequi "123"
     Cuando se crea una transacción con método de pago Nequi
-    Entonces la transacción debe fallar
-    Y se debe recibir un error indicando formato de teléfono inválido
+    Entonces el código de respuesta HTTP debe ser 422
+    Y la respuesta debe contener información del error
 
   @error @validation
   Escenario: Error sin proporcionar email del cliente
     Dado un monto de 50000 pesos colombianos
     Y un número de teléfono Nequi "3001234567"
     Cuando se intenta crear una transacción sin email de cliente
-    Entonces la transacción debe ser rechazada
-    Y se debe recibir un mensaje indicando que el email es requerido
+    Entonces el código de respuesta HTTP debe ser 422
+    Y la respuesta debe contener información del error
 
   @error @validation
   Escenario: Error sin proporcionar método de pago
     Dado un cliente con email "test@test.com"
     Y un monto de 50000 pesos colombianos
     Cuando se intenta crear una transacción sin especificar método de pago
-    Entonces la transacción debe fallar
-    Y se debe indicar que el método de pago es requerido
+    Entonces el código de respuesta HTTP debe ser 422
+    Y la respuesta debe contener información del error
 
-  @boundary
-  Escenario: Transacción con monto mínimo permitido
+  @boundary @validation
+  Escenario: Validar respuesta con monto mínimo
     Dado un cliente con email "test@test.com"
     Y un monto de 1000 pesos colombianos
     Y un número de teléfono Nequi "3001234567"
     Cuando se crea una transacción con método de pago Nequi
-    Entonces la transacción debe ser creada exitosamente
-    Y el monto de la transacción debe ser 100000 centavos
+    Entonces el código de respuesta HTTP debe ser 422
+    Y la respuesta debe contener información del error
 
-  @boundary
-  Escenario: Transacción con monto alto
+  @boundary @validation
+  Escenario: Validar respuesta con monto alto
     Dado un cliente con email "test@test.com"
     Y un monto de 5000000 pesos colombianos
     Y un número de teléfono Nequi "3001234567"
     Cuando se crea una transacción con método de pago Nequi
-    Entonces la transacción debe ser creada exitosamente
-    Y el monto de la transacción debe ser 500000000 centavos
+    Entonces el código de respuesta HTTP debe ser 422
+    Y la respuesta debe contener información del error

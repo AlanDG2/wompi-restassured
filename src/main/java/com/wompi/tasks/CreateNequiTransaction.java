@@ -5,9 +5,7 @@ import com.wompi.models.TransactionRequest;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.rest.interactions.Post;
-import net.thucydides.core.annotations.Step;
 
-import static net.serenitybdd.screenplay.Tasks.instrumented;
 
 /**
  * Task: Crear una transacción de pago con Nequi
@@ -31,7 +29,6 @@ public class CreateNequiTransaction implements Task {
     }
 
     @Override
-    @Step("{0} crea una transacción Nequi por #amountInPesos pesos")
     public <T extends Actor> void performAs(T actor) {
         TransactionRequest transaction = TransactionRequest.builder()
                 .withAcceptanceToken(acceptanceToken)
@@ -92,8 +89,7 @@ public class CreateNequiTransaction implements Task {
         }
 
         public CreateNequiTransaction please() {
-            return instrumented(CreateNequiTransaction.class,
-                    acceptanceToken, amountInPesos, customerEmail, phoneNumber, reference);
+            return new CreateNequiTransaction(acceptanceToken, amountInPesos, customerEmail, phoneNumber, reference);
         }
     }
 }
